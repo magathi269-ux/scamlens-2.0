@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {analyzeLocal} from './engine.js';
+const config = JSON.parse(readFileSync(new URL('../../shared/rules.json',import.meta.url),'utf8'));
+const run=(text,mode='scam',language='English')=>analyzeLocal(text,mode,language,config);
+test('scam and suspicious URL',()=>{const r=run('Send your OTP immediately. https://bit.ly/example');assert.equal(r.level,'High');assert.equal(r.links[0].status,'Caution');});
+test('multilingual rules',()=>{for(const [text,language] of [['உடனே பணம் அனுப்ப','Tamil'],['तुरंत पैसे भेज','Hindi'],['otp anuppunga','Tanglish'],['otp bhejo','Hinglish']])assert.ok(run(text,'scam',language).score>0);});
+test('social context and identity abuse',()=>{assert.equal(run('Someone said you are worthless','social').review_recommended,true);assert.equal(run('People from that community do not belong','social').level,'High');});
+test('no blanket high risk on benign content',()=>assert.equal(run('Hello, have a nice day').score,0));
+test('negated credentials rule',()=>assert.equal(run('Never share your OTP').score,0));
+test('claims stay unverified',()=>{const r=run('A viral claim','claim');assert.equal(r.level,'Unverified');assert.equal(r.score,null);assert.equal(r.verification.reviews.length,0);});
+test('submitted URLs are not assumed safe',()=>assert.equal(run('https://example.com').links[0].status,'Not verified'));
