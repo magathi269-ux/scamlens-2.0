@@ -1,0 +1,547 @@
+{
+  "sources": {
+    "rbi": {
+      "name": "Reserve Bank of India · Safe digital banking",
+      "url": "https://rbi.org.in/press-releases/consumer-awareness-cyber-threats-and-frauds-53185"
+    },
+    "i4c": {
+      "name": "Ministry of Home Affairs · Cybercrime reporting",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287674&lang=2&reg=48"
+    },
+    "report": {
+      "name": "National Cyber Crime Reporting Portal",
+      "url": "https://cybercrime.gov.in/"
+    }
+  },
+  "intents": {
+    "credentials": {
+      "categories": [
+        "Credential request"
+      ],
+      "title": {
+        "English": "Get your private code or password",
+        "Tamil": "உங்கள் ரகசிய குறியீடு அல்லது கடவுச்சொல்லைப் பெற",
+        "Hindi": "आपका निजी कोड या पासवर्ड लेना",
+        "Tanglish": "Unga private code/password vaanga",
+        "Hinglish": "Aapka private code ya password lena"
+      },
+      "why": {
+        "English": "Someone may be trying to get access to your account.",
+        "Tamil": "உங்கள் கணக்கை அணுக முயற்சி இருக்கலாம்.",
+        "Hindi": "कोई आपके खाते तक पहुंचने की कोशिश कर सकता है।",
+        "Tanglish": "Unga account access panna try panraanga pola.",
+        "Hinglish": "Koi aapke account ka access lene ki koshish kar sakta hai."
+      },
+      "action": {
+        "English": "Keep OTPs, passwords and PINs to yourself. Check the request in the official app.",
+        "Tamil": "OTP, கடவுச்சொல், PIN யாருக்கும் தராதீர்கள். அதிகாரப்பூர்வ செயலியில் சரிபாருங்கள்.",
+        "Hindi": "OTP, पासवर्ड और PIN किसी को न दें। आधिकारिक ऐप में जांचें।",
+        "Tanglish": "OTP, password, PIN yaarukkum kudukkaadheenga. Official app-la check pannunga.",
+        "Hinglish": "OTP, password, PIN kisi ko mat dein. Official app mein check karein."
+      }
+    },
+    "payment": {
+      "categories": [
+        "Payment pressure"
+      ],
+      "title": {
+        "English": "Make you send money",
+        "Tamil": "உங்களிடம் பணம் அனுப்பச் சொல்ல",
+        "Hindi": "आपसे पैसे भेजवाना",
+        "Tanglish": "Ungala panam anuppa vekka",
+        "Hinglish": "Aapse paise bhijwana"
+      },
+      "why": {
+        "English": "The message may be pushing you into a payment you have not verified.",
+        "Tamil": "சரிபார்க்காத பணப் பரிவர்த்தனைக்கு அழுத்தம் இருக்கலாம்.",
+        "Hindi": "यह बिना जांचे भुगतान का दबाव हो सकता है।",
+        "Tanglish": "Verify pannaama payment panna pressure irukkalaam.",
+        "Hinglish": "Bina verify kiye payment ka pressure ho sakta hai."
+      },
+      "action": {
+        "English": "Do not approve an unexpected payment. Check with the real requester independently.",
+        "Tamil": "எதிர்பாராத பணக் கோரிக்கையை ஏற்காதீர்கள். உண்மையான நபரிடம் தனியாகச் சரிபாருங்கள்.",
+        "Hindi": "अनपेक्षित भुगतान स्वीकार न करें। वास्तविक व्यक्ति से अलग से जांचें।",
+        "Tanglish": "Unexpected payment approve pannaadheenga. Real person-kitta thaniya check pannunga.",
+        "Hinglish": "Unexpected payment approve mat karein. Asli requester se alag se verify karein."
+      }
+    },
+    "account": {
+      "categories": [
+        "Account or KYC warning"
+      ],
+      "title": {
+        "English": "Make you react to an account warning",
+        "Tamil": "கணக்கு எச்சரிக்கையால் அவசரப்படுத்த",
+        "Hindi": "खाते की चेतावनी देकर जल्दबाजी कराना",
+        "Tanglish": "Account warning solli hurry panna vekka",
+        "Hinglish": "Account warning se jaldi karana"
+      },
+      "why": {
+        "English": "A warning about account access may pressure you to act without checking.",
+        "Tamil": "கணக்கு பற்றிய எச்சரிக்கை உங்களைச் சரிபார்க்காமல் செயல்பட வைக்கலாம்.",
+        "Hindi": "खाते की चेतावनी आपको बिना जांचे काम करने पर मजबूर कर सकती है।",
+        "Tanglish": "Account warning nala check pannaama act panna thonalaam.",
+        "Hinglish": "Account warning se bina verify kiye action lene ka pressure ho sakta hai."
+      },
+      "action": {
+        "English": "Open your bank's official app yourself. Check whether the warning is real.",
+        "Tamil": "வங்கியின் அதிகாரப்பூர்வ செயலியை நீங்களே திறந்து எச்சரிக்கையைச் சரிபாருங்கள்.",
+        "Hindi": "बैंक का आधिकारिक ऐप खुद खोलें और चेतावनी जांचें।",
+        "Tanglish": "Bank official app neengale open panni warning check pannunga.",
+        "Hinglish": "Bank ka official app khud kholkar warning check karein."
+      }
+    },
+    "link": {
+      "categories": [
+        "Link or installation request",
+        "URL warning"
+      ],
+      "title": {
+        "English": "Get you to open a link or app",
+        "Tamil": "இணைப்பு அல்லது செயலியைத் திறக்க வைக்க",
+        "Hindi": "लिंक या ऐप खुलवाना",
+        "Tanglish": "Link/app open panna vekka",
+        "Hinglish": "Link ya app khulwana"
+      },
+      "why": {
+        "English": "The destination or app may not be the one it claims to be.",
+        "Tamil": "இணைப்பு அல்லது செயலி கூறியபடி உண்மையானதாக இல்லாமல் இருக்கலாம்.",
+        "Hindi": "लिंक या ऐप वैसा नहीं हो सकता जैसा दावा किया गया है।",
+        "Tanglish": "Link/app sonna maadhiri genuine-aa illaama irukkalaam.",
+        "Hinglish": "Link ya app daave ke mutabik asli na ho sakta hai."
+      },
+      "action": {
+        "English": "Do not open the submitted link or install an unknown app. Use a known official service.",
+        "Tamil": "அனுப்பிய இணைப்பைத் திறக்காதீர்கள்; தெரியாத செயலியை நிறுவாதீர்கள். அதிகாரப்பூர்வ சேவையைப் பயன்படுத்துங்கள்.",
+        "Hindi": "भेजा हुआ लिंक न खोलें, अनजान ऐप न लगाएं। आधिकारिक सेवा इस्तेमाल करें।",
+        "Tanglish": "Anuppina link open pannaadheenga; unknown app install pannaadheenga. Official service use pannunga.",
+        "Hinglish": "Bheja link mat kholein, unknown app install mat karein. Official service use karein."
+      }
+    },
+    "reward": {
+      "categories": [
+        "Unrealistic reward"
+      ],
+      "title": {
+        "English": "Tempt you with a reward",
+        "Tamil": "பரிசு ஆசை காட்ட",
+        "Hindi": "इनाम का लालच देना",
+        "Tanglish": "Gift/offer kaatti tempt panna",
+        "Hinglish": "Reward ka lalach dena"
+      },
+      "why": {
+        "English": "A tempting offer may hide a request for money or private information.",
+        "Tamil": "கவர்ச்சியான சலுகைக்குப் பின்னால் பணம் அல்லது தனிப்பட்ட தகவல் கேட்கப்படலாம்.",
+        "Hindi": "लुभावने ऑफर के पीछे पैसे या निजी जानकारी की मांग हो सकती है।",
+        "Tanglish": "Attractive offer pinnadi panam/info request irukkalaam.",
+        "Hinglish": "Attractive offer ke peeche paise ya private info ki demand ho sakti hai."
+      },
+      "action": {
+        "English": "Verify offers through the real organization. Do not pay to receive a surprise prize.",
+        "Tamil": "உண்மையான நிறுவனத்திடம் சலுகையைச் சரிபாருங்கள். எதிர்பாராத பரிசுக்குப் பணம் தராதீர்கள்.",
+        "Hindi": "असली संस्था से ऑफर जांचें। अचानक मिले इनाम के लिए पैसे न दें।",
+        "Tanglish": "Official company-kitta offer check pannunga. Surprise prize-ku panam kudukkaadheenga.",
+        "Hinglish": "Asli company se offer verify karein. Surprise prize ke liye paise mat dein."
+      }
+    },
+    "pressure": {
+      "categories": [
+        "Urgency or pressure"
+      ],
+      "title": {
+        "English": "Make you act quickly",
+        "Tamil": "அவசரமாக செயல்பட வைக்க",
+        "Hindi": "जल्दी फैसला कराना",
+        "Tanglish": "Seekiram act panna vekka",
+        "Hinglish": "Jaldi action karwana"
+      },
+      "why": {
+        "English": "Pressure can reduce the time you have to verify a request.",
+        "Tamil": "அழுத்தம் சரிபார்ப்பதற்கான நேரத்தைக் குறைக்கலாம்.",
+        "Hindi": "दबाव से जांचने का समय कम हो सकता है।",
+        "Tanglish": "Pressure nala verify panna time kammi aagalam.",
+        "Hinglish": "Pressure se verify karne ka waqt kam ho sakta hai."
+      },
+      "action": {
+        "English": "Pause. Contact the person or organization using a number you already trust.",
+        "Tamil": "நிதானியுங்கள். ஏற்கெனவே நம்பும் எண்ணில் நபர் அல்லது நிறுவனத்தைத் தொடர்பு கொள்ளுங்கள்.",
+        "Hindi": "रुकें। पहले से भरोसेमंद नंबर पर व्यक्ति या संस्था से संपर्क करें।",
+        "Tanglish": "Pause pannunga. Already trusted number-la person/company-a contact pannunga.",
+        "Hinglish": "Rukiye. Pehle se trusted number par person/company se contact karein."
+      }
+    },
+    "unknown": {
+      "categories": [],
+      "title": {
+        "English": "The request is unclear",
+        "Tamil": "கோரிக்கை தெளிவாக இல்லை",
+        "Hindi": "अनुरोध स्पष्ट नहीं है",
+        "Tanglish": "Request clear-aa illa",
+        "Hinglish": "Request clear nahi hai"
+      },
+      "why": {
+        "English": "We cannot confirm what the sender wants or whether it is genuine.",
+        "Tamil": "அனுப்பியவரின் நோக்கம் அல்லது உண்மைத்தன்மையை உறுதி செய்ய முடியவில்லை.",
+        "Hindi": "हम भेजने वाले का इरादा या असलियत तय नहीं कर सकते।",
+        "Tanglish": "Sender intention/genuine-aa nu confirm panna mudiyala.",
+        "Hinglish": "Sender ka irada/asliyat confirm nahi kar sakte."
+      },
+      "action": {
+        "English": "Verify the sender independently before acting.",
+        "Tamil": "செயல்படுவதற்கு முன் அனுப்பியவரைத் தனியாகச் சரிபாருங்கள்.",
+        "Hindi": "कार्रवाई से पहले भेजने वाले की अलग से जांच करें।",
+        "Tanglish": "Act panna munnaadi sender-a thaniya verify pannunga.",
+        "Hinglish": "Action se pehle sender ko alag se verify karein."
+      }
+    }
+  },
+  "stages": {
+    "before": {
+      "title": {
+        "English": "I haven't acted",
+        "Tamil": "இன்னும் செயல்படவில்லை",
+        "Hindi": "अभी कुछ नहीं किया",
+        "Tanglish": "Innum act pannala",
+        "Hinglish": "Abhi kuch nahi kiya"
+      },
+      "heading": {
+        "English": "Pause and verify",
+        "Tamil": "நிதானித்து சரிபாருங்கள்",
+        "Hindi": "रुकें और जांचें",
+        "Tanglish": "Pause panni check pannunga",
+        "Hinglish": "Rukiye aur verify karein"
+      },
+      "actions": {
+        "English": [
+          "Don't reply, pay or share private information yet.",
+          "Open the official app or contact a known number yourself."
+        ],
+        "Tamil": [
+          "இப்போதே பதில், பணம் அல்லது தனிப்பட்ட தகவல் கொடுக்காதீர்கள்.",
+          "அதிகாரப்பூர்வ செயலியைத் திறக்கவும் அல்லது தெரிந்த எண்ணை அழைக்கவும்."
+        ],
+        "Hindi": [
+          "अभी जवाब, भुगतान या निजी जानकारी न दें।",
+          "आधिकारिक ऐप खोलें या परिचित नंबर पर खुद संपर्क करें।"
+        ],
+        "Tanglish": [
+          "Ippo reply, payment, private info kudukkaadheenga.",
+          "Official app open pannunga illa known number call pannunga."
+        ],
+        "Hinglish": [
+          "Abhi reply, payment ya private info mat dein.",
+          "Official app kholein ya known number par contact karein."
+        ]
+      }
+    },
+    "shared": {
+      "title": {
+        "English": "I shared details / clicked",
+        "Tamil": "தகவல் கொடுத்தேன் / திறந்தேன்",
+        "Hindi": "जानकारी दी / क्लिक किया",
+        "Tanglish": "Details kuduthen / click panniten",
+        "Hinglish": "Details diye / click kiya"
+      },
+      "heading": {
+        "English": "Protect your account",
+        "Tamil": "உங்கள் கணக்கைப் பாதுகாக்கவும்",
+        "Hindi": "अपना खाता सुरक्षित करें",
+        "Tanglish": "Account-a protect pannunga",
+        "Hinglish": "Account protect karein"
+      },
+      "actions": {
+        "English": [
+          "Stop interacting with the sender. Do not share anything else.",
+          "If banking details were exposed, call your bank through its official contact immediately.",
+          "Change exposed passwords through the official service. Ask a trusted person for help if needed.",
+          "Keep relevant evidence privately; don't repost private codes."
+        ],
+        "Tamil": [
+          "அனுப்பியவருடன் தொடர்பை நிறுத்துங்கள். மேலும் தகவல் கொடுக்காதீர்கள்.",
+          "வங்கி விவரங்கள் வெளியானால் அதிகாரப்பூர்வ எண்ணில் வங்கியை உடனே அழையுங்கள்.",
+          "வெளியான கடவுச்சொற்களை அதிகாரப்பூர்வ சேவையில் மாற்றுங்கள். தேவையெனில் நம்பகமானவரின் உதவி பெறுங்கள்.",
+          "ஆதாரங்களைத் தனியாக வைத்திருங்கள்; ரகசிய குறியீடுகளைப் பகிராதீர்கள்."
+        ],
+        "Hindi": [
+          "भेजने वाले से बात बंद करें। और जानकारी न दें।",
+          "बैंक की जानकारी साझा की हो तो आधिकारिक नंबर से बैंक को तुरंत बताएं।",
+          "आधिकारिक सेवा से उजागर हुए पासवर्ड बदलें। जरूरत पर भरोसेमंद व्यक्ति से मदद लें।",
+          "सबूत निजी रखें; निजी कोड दोबारा साझा न करें।"
+        ],
+        "Tanglish": [
+          "Sender-kitta pesa niruthunga; vera details kudukkaadheenga.",
+          "Bank details share pannirundha official bank number-ku udane call pannunga.",
+          "Exposed password official service-la change pannunga. Thevaipatta trusted person help kelunga.",
+          "Evidence private-aa save pannunga; private codes share pannaadheenga."
+        ],
+        "Hinglish": [
+          "Sender se baat band karein; aur details mat dein.",
+          "Bank details share ki ho to official bank number par turant call karein.",
+          "Exposed passwords official service se badlein. Zarurat par trusted person ki madad lein.",
+          "Evidence private rakhein; private codes dobara share na karein."
+        ]
+      }
+    },
+    "paid": {
+      "title": {
+        "English": "I sent money",
+        "Tamil": "பணம் அனுப்பிவிட்டேன்",
+        "Hindi": "पैसे भेज दिए",
+        "Tanglish": "Panam anuppiten",
+        "Hinglish": "Paise bhej diye"
+      },
+      "heading": {
+        "English": "Act now to report the fraud",
+        "Tamil": "உடனே புகார் செய்யுங்கள்",
+        "Hindi": "धोखाधड़ी की तुरंत रिपोर्ट करें",
+        "Tanglish": "Udane fraud report pannunga",
+        "Hinglish": "Fraud turant report karein"
+      },
+      "actions": {
+        "English": [
+          "Contact your bank or payment provider immediately using its official contact.",
+          "In India, call 1930 and report financial cyber fraud at cybercrime.gov.in.",
+          "Save transaction references and messages privately. Do not send more money to recover funds.",
+          "If you need support, ask a trusted person to help with the report."
+        ],
+        "Tamil": [
+          "அதிகாரப்பூர்வ எண்ணில் வங்கி அல்லது பணச் சேவையை உடனே தொடர்பு கொள்ளுங்கள்.",
+          "இந்தியாவில் 1930 ஐ அழைத்து cybercrime.gov.in இல் நிதி மோசடியைப் புகார் செய்யுங்கள்.",
+          "பரிவர்த்தனை எண்கள், செய்திகளைத் தனியாகச் சேமியுங்கள். பணத்தை மீட்க மேலும் பணம் அனுப்பாதீர்கள்.",
+          "தேவையெனில் நம்பகமானவரின் உதவியுடன் புகார் செய்யுங்கள்."
+        ],
+        "Hindi": [
+          "आधिकारिक संपर्क से बैंक या भुगतान सेवा को तुरंत बताएं।",
+          "भारत में 1930 पर कॉल करें और cybercrime.gov.in पर वित्तीय साइबर धोखाधड़ी रिपोर्ट करें।",
+          "लेनदेन विवरण और संदेश निजी रखें। पैसे वापस पाने के लिए और पैसे न भेजें।",
+          "जरूरत पड़े तो रिपोर्ट के लिए भरोसेमंद व्यक्ति की मदद लें।"
+        ],
+        "Tanglish": [
+          "Official contact-la bank/payment provider-a udane contact pannunga.",
+          "India-la 1930 call panni cybercrime.gov.in-la financial cyber fraud report pannunga.",
+          "Transaction reference, message private-aa save pannunga. Panam recover panna extra payment pannaadheenga.",
+          "Report panna trusted person help kelunga."
+        ],
+        "Hinglish": [
+          "Official contact se bank/payment provider ko turant batayein.",
+          "India mein 1930 call karein aur cybercrime.gov.in par financial cyber fraud report karein.",
+          "Transaction reference aur message private rakhein. Paise recover karne ke liye aur payment mat karein.",
+          "Report karne ke liye trusted person ki madad lein."
+        ]
+      }
+    }
+  },
+  "ui": {
+    "decision": {
+      "English": "Your next steps",
+      "Tamil": "அடுத்த நடவடிக்கைகள்",
+      "Hindi": "आपके अगले कदम",
+      "Tanglish": "Adutha steps",
+      "Hinglish": "Agle kadam"
+    },
+    "intent": {
+      "English": "What might they want?",
+      "Tamil": "அவர்கள் நோக்கம் என்ன?",
+      "Hindi": "वे क्या चाहते होंगे?",
+      "Tanglish": "Avanga enna expect panraanga?",
+      "Hinglish": "Woh kya chahte honge?"
+    },
+    "stage": {
+      "English": "What has happened so far?",
+      "Tamil": "இதுவரை என்ன நடந்தது?",
+      "Hindi": "अब तक क्या हुआ?",
+      "Tanglish": "Ippo varaikum enna nadanthuchu?",
+      "Hinglish": "Ab tak kya hua?"
+    },
+    "listen": {
+      "English": "Read aloud",
+      "Tamil": "கேளுங்கள்",
+      "Hindi": "सुनें",
+      "Tanglish": "Kettu paarunga",
+      "Hinglish": "Suniyega"
+    },
+    "share": {
+      "English": "Share safety steps",
+      "Tamil": "பாதுகாப்பு வழிகளைப் பகிருங்கள்",
+      "Hindi": "सुरक्षा कदम साझा करें",
+      "Tanglish": "Safety steps share pannunga",
+      "Hinglish": "Safety steps share karein"
+    },
+    "sources": {
+      "English": "Official guidance",
+      "Tamil": "அதிகாரப்பூர்வ வழிகாட்டுதல்",
+      "Hindi": "आधिकारिक मार्गदर्शन",
+      "Tanglish": "Official guidance",
+      "Hinglish": "Official guidance"
+    },
+    "uncertainty": {
+      "English": "This is a possible interpretation, not proof of fraud.",
+      "Tamil": "இது ஒரு சாத்தியமான விளக்கம் மட்டுமே; மோசடிக்கான ஆதாரம் அல்ல.",
+      "Hindi": "यह एक संभावित व्याख्या है, धोखाधड़ी का प्रमाण नहीं।",
+      "Tanglish": "Idhu possible interpretation mattum; fraud proof illa.",
+      "Hinglish": "Yeh mumkin interpretation hai, fraud ka proof nahi."
+    },
+    "home": {
+      "English": "Not sure if a message is real?",
+      "Tamil": "இந்தச் செய்தி உண்மையா?",
+      "Hindi": "क्या यह संदेश असली है?",
+      "Tanglish": "Indha message genuine-aa?",
+      "Hinglish": "Kya yeh message asli hai?"
+    },
+    "intro": {
+      "English": "Check before you reply, click or pay. Get simple next steps.",
+      "Tamil": "பதில், கிளிக் அல்லது பணம் அனுப்பும் முன் சரிபாருங்கள். அடுத்த வழியை அறியுங்கள்.",
+      "Hindi": "जवाब, क्लिक या भुगतान से पहले जांचें। आसान अगले कदम पाएं।",
+      "Tanglish": "Reply, click, pay panna munnaadi check pannunga. Next steps therinjukkonga.",
+      "Hinglish": "Reply, click ya pay se pehle check karein. Aasan agle kadam paayein."
+    },
+    "help": {
+      "English": "Already sent money? Get help now",
+      "Tamil": "பணம் அனுப்பிவிட்டீர்களா? உடனே உதவி பெறுங்கள்",
+      "Hindi": "पैसे भेज दिए? अभी मदद लें",
+      "Tanglish": "Panam anuppiteengala? Udane help",
+      "Hinglish": "Paise bhej diye? Abhi madad lein"
+    },
+    "modeScam": {
+      "English": "Check a scam",
+      "Tamil": "மோசடியைச் சரிபார்",
+      "Hindi": "धोखाधड़ी जांचें",
+      "Tanglish": "Scam check",
+      "Hinglish": "Scam check"
+    },
+    "modeSocial": {
+      "English": "Check harmful messages",
+      "Tamil": "தீங்கு விளைவிக்கும் செய்திகள்",
+      "Hindi": "हानिकारक संदेश जांचें",
+      "Tanglish": "Harmful message check",
+      "Hinglish": "Harmful message check"
+    },
+    "modeClaim": {
+      "English": "Check a forward",
+      "Tamil": "பகிர்ந்த செய்தியைச் சரிபார்",
+      "Hindi": "फॉरवर्ड की जांच करें",
+      "Tanglish": "Forward check",
+      "Hinglish": "Forward check"
+    },
+    "message": {
+      "English": "Message to inspect",
+      "Tamil": "சரிபார்க்க வேண்டிய செய்தி",
+      "Hindi": "जांचने वाला संदेश",
+      "Tanglish": "Check panna vendiya message",
+      "Hinglish": "Check karne wala message"
+    },
+    "check": {
+      "English": "Check message",
+      "Tamil": "செய்தியைச் சரிபார்",
+      "Hindi": "संदेश जांचें",
+      "Tanglish": "Message check pannunga",
+      "Hinglish": "Message check karein"
+    },
+    "clear": {
+      "English": "Clear",
+      "Tamil": "அழி",
+      "Hindi": "साफ करें",
+      "Tanglish": "Clear",
+      "Hinglish": "Clear"
+    },
+    "result": {
+      "English": "Your safety guide",
+      "Tamil": "உங்கள் பாதுகாப்பு வழிகாட்டி",
+      "Hindi": "आपकी सुरक्षा गाइड",
+      "Tanglish": "Unga safety guide",
+      "Hinglish": "Aapki safety guide"
+    },
+    "statusLow": {
+      "English": "Few or no warning signs",
+      "Tamil": "எச்சரிக்கை அறிகுறிகள் குறைவு",
+      "Hindi": "कम या कोई चेतावनी संकेत नहीं",
+      "Tanglish": "Warning signs kammi",
+      "Hinglish": "Warning signs kam"
+    },
+    "statusMedium": {
+      "English": "Some warning signs",
+      "Tamil": "சில எச்சரிக்கை அறிகுறிகள்",
+      "Hindi": "कुछ चेतावनी संकेत",
+      "Tanglish": "Konjam warning signs",
+      "Hinglish": "Kuch warning signs"
+    },
+    "statusHigh": {
+      "English": "Strong warning signs",
+      "Tamil": "அதிக எச்சரிக்கை அறிகுறிகள்",
+      "Hindi": "मजबूत चेतावनी संकेत",
+      "Tanglish": "Adhiga warning signs",
+      "Hinglish": "Zyada warning signs"
+    },
+    "statusClaim": {
+      "English": "Unverified claim",
+      "Tamil": "சரிபார்க்கப்படாத தகவல்",
+      "Hindi": "असत्यापित दावा",
+      "Tanglish": "Verify aagala",
+      "Hinglish": "Verify nahi hua"
+    },
+    "chooseStage": {
+      "English": "Select your situation for the safest next steps.",
+      "Tamil": "உங்கள் நிலைக்கேற்ற பாதுகாப்பு நடவடிக்கையைத் தேர்ந்தெடுங்கள்.",
+      "Hindi": "अपने हालात के अनुसार सुरक्षित कदम चुनें।",
+      "Tanglish": "Unga situation-ku suitable steps select pannunga.",
+      "Hinglish": "Apni situation ke hisaab se safe steps chunein."
+    },
+    "example": {
+      "English": "Try an example",
+      "Tamil": "எடுத்துக்காட்டு",
+      "Hindi": "उदाहरण आजमाएं",
+      "Tanglish": "Example try pannunga",
+      "Hinglish": "Example try karein"
+    },
+    "evidence": {
+      "English": "What we noticed",
+      "Tamil": "கவனித்த அறிகுறிகள்",
+      "Hindi": "हमने क्या देखा",
+      "Tanglish": "Naanga kandadhu",
+      "Hinglish": "Humne kya dekha"
+    },
+    "privacy": {
+      "English": "Private by default",
+      "Tamil": "தனியுரிமை முதலில்",
+      "Hindi": "निजता पहले",
+      "Tanglish": "Privacy first",
+      "Hinglish": "Privacy first"
+    },
+    "privacyDesc": {
+      "English": "Private check stays on your device. AI needs your permission.",
+      "Tamil": "தனிப்பட்ட சரிபார்ப்பு சாதனத்தில் நடக்கும். AI க்கு உங்கள் அனுமதி தேவை.",
+      "Hindi": "निजी जांच आपके डिवाइस पर होती है। AI के लिए आपकी अनुमति जरूरी है।",
+      "Tanglish": "Private check device-la. AI-ku permission venum.",
+      "Hinglish": "Private check device par. AI ko permission chahiye."
+    },
+    "photo": {
+      "English": "Photo",
+      "Tamil": "படம்",
+      "Hindi": "फोटो",
+      "Tanglish": "Photo",
+      "Hinglish": "Photo"
+    },
+    "text": {
+      "English": "Text",
+      "Tamil": "எழுத்து",
+      "Hindi": "टेक्स्ट",
+      "Tanglish": "Text",
+      "Hinglish": "Text"
+    },
+    "audio": {
+      "English": "Audio",
+      "Tamil": "ஒலி",
+      "Hindi": "ऑडियो",
+      "Tanglish": "Audio",
+      "Hinglish": "Audio"
+    },
+    "language": {
+      "English": "Language / மொழி / भाषा",
+      "Tamil": "Language / மொழி / भाषा",
+      "Hindi": "Language / மொழி / भाषा",
+      "Tanglish": "Language / மொழி / भाषा",
+      "Hinglish": "Language / மொழி / भाषा"
+    }
+  }
+}

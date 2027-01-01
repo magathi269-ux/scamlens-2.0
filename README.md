@@ -1,8 +1,10 @@
-# ScamLens 2.0 — Scam & Social Safety Inspector
+# ScamLens 2.0 — Everyday Digital Safety Guide
 
-Team AMNEX · **Multilingual harm and abuse detection**
+Team AMNEX · **Financial inclusion & multilingual digital safety**
 
-ScamLens helps people understand suspicious messages, harassment and potentially misleading online claims before acting or sharing. This is an educational prototype, not an automated moderation, fraud or truth verdict.
+ScamLens helps people understand suspicious messages, harmful conversations and potentially misleading claims. The new LLM-powered intent-to-action guide combines a possible sender intent with the recipient’s situation to offer source-linked safety steps. This is an educational prototype, not an automated moderation, fraud or truth verdict.
+
+**Unleash LLM Innovation Challenge:** [Architecture, local LLM setup, and demo guide](docs/CHALLENGE.md).
 
 The original [ScamLens](https://github.com/divakar-raj/ScamLens) project inspired the explainable scam categories, multilingual guidance, link inspection and React/Capacitor + FastAPI architecture. Version 2.0 adds social safety, claim checking, optional audio, and a new privacy-first interface. The original repository is untouched.
 
@@ -13,13 +15,15 @@ The original [ScamLens](https://github.com/divakar-raj/ScamLens) project inspire
 | Scam inspection | On-device and backend rules: credential requests, urgency, payment, reward, account warnings, suspicious URL structures |
 | Social inspection | On-device and backend rules: possible harassment, identity-based abuse and intimidation; contextual review notices |
 | Multilingual guidance | English, Tamil, Hindi, Tanglish, Hinglish (limited hand-authored patterns; not a validated multilingual classifier) |
-| Online context | Optional Groq chat integration with exact evidence validation; API key required |
+| Semantic intent | Local Qwen2.5 via Ollama or optional hosted Groq; model intent and exact evidence validation; model setup required |
+| Guided recovery | Before action / details shared / money sent; curated multilingual checklists, 1930/report portal for India, user-controlled sharing and local read aloud |
+| Screenshot | Consent-based local-server OCR using optional Tesseract; review editable text before analysis |
 | Online claim checker | Optional Google Fact Check Tools search; presents related published reviews, never an automatic true/false verdict |
 | Audio | Optional Groq Whisper speech-to-text, then the selected text inspector; segment timestamps when matched; API key required |
 | Offline | Text analysis stays on-device; production browser app shell has an offline cache after initial successful load |
 | Android | Capacitor configuration and build scripts included; native build and device testing remain to be done |
 
-Image/video extraction, trained multilingual models, expanded datasets, and native share/SMS handling are future work, not part of this MVP. Online provider integration is implemented and tested with mocked responses, not live credentials.
+Video extraction, model evaluation on expanded multilingual datasets, and native Android sharing/SMS handling are future work. Model response validation is tested with mocked responses, not live model inference or credentials. Browser Web Share and local-voice support depend on the device.
 
 ## Workflow
 
@@ -42,7 +46,7 @@ flowchart LR
 
 - Scores are heuristic warning-indicator totals, not calibrated probabilities or confidence. A low score does not mean a message is safe.
 - Submitted links are parsed but never fetched. A domain that has no suspicious formatting is still unverified.
-- Text is never sent over the network by default. Online analysis is opt-in, and no message or audio history is stored by the app. External services receive chosen content when explicitly authorized and their own policies apply.
+- Text is never sent over the network by default. AI is opt-in with a preview of masked text; masking is best-effort and may miss personal information. Online fact-checks and audio use their configured external services. Screenshot OCR sends the chosen image to the configured backend with consent; extraction itself is local to the server. No message, screenshot or audio history is stored by the app. External services have their own policies.
 - Quoted, reported, multilingual and sarcastic content can be misunderstood. Human review is necessary. Neither blocking nor reporting is automatic.
 
 ## Run locally — Windows / VS Code
@@ -67,7 +71,28 @@ npm run dev
 
 Open **http://localhost:5173** in your browser. API documentation is at **http://localhost:8000/docs**. Offline text rules work without any API key. The frontend development server proxies API requests to port 8000.
 
-### Turn on the optional online features
+### Turn on local LLM intent detection (recommended for the challenge)
+
+Install Ollama on the backend computer, then run:
+
+```powershell
+ollama pull qwen2.5:7b
+```
+
+Copy `backend/.env.example` to `backend/.env` and set:
+
+```dotenv
+SCAMLENS_LOCAL_LLM=1
+OLLAMA_MODEL=qwen2.5:7b
+```
+
+Restart FastAPI, then enable the AI checkbox in the application. The model is Apache-2.0 licensed ([model card](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)); the application invokes the local Ollama chat API over loopback. The model integration is implemented, but you must run the model and perform live evaluation before presenting AI results.
+
+### Optional screenshot OCR
+
+Install the Tesseract OCR executable separately and ensure it is available on PATH. English text needs the `eng` language data; install `tam` and `hin` language packs to improve Tamil and Hindi screenshot extraction. The Photo tab uploads the selected screenshot only with consent, extracts text on the server, and returns it for editing. No third-party OCR service receives the screenshot. Without Tesseract, paste messages as text instead.
+
+### Turn on the optional hosted features
 
 From the repository root, copy the example configuration:
 
@@ -78,6 +103,7 @@ Copy-Item backend\.env.example backend\.env
 Open `backend/.env` in VS Code. Set only the keys you have:
 
 ```dotenv
+SCAMLENS_LOCAL_LLM=0
 GROQ_API_KEY=your_groq_key
 GROQ_MODEL=llama-3.3-70b-versatile
 GROQ_AUDIO_MODEL=whisper-large-v3-turbo

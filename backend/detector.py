@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
+from .guide import INTENTS, validate_intent
 
 CONFIG = json.loads((Path(__file__).resolve().parents[1] / "shared/rules.json").read_text(encoding="utf-8"))
 URL_PATTERN = re.compile(r"(?:https?://|www\.)[^\s<>\"']+", re.I)
@@ -89,6 +90,18 @@ def merge_ai(result, text, ai):
         return result
     categories = {r["category"]: r["weight"] for r in CONFIG["rules"] if result["mode"] in r["modes"]}
     existing = {e["category"] for e in result["evidence"]}
+    intent = validate_intent(ai.get("intent"),text) if result["mode"] == "scam" else None
+    if intent:
+        result["intent"] = intent
+        # A model may notice an indirect request that keyword rules missed.
+        # Pick only predetermined categories and grounded, localized explanations.
+        item = INTENTS[intent["id"]]
+        category = item["categories"][0]
+        if category in categories and category not in existing:
+            result["evidence"].append({"text":intent["quote"], "category":category,
+                "reason":item["why"][result["language"]], "source":"ai"})
+            result["score"] = min(100, result["score"] + categories[category])
+            existing.add(category)
     for candidate in ai["evidence"][:8]:
         if not isinstance(candidate, dict):
             continue
@@ -97,6 +110,8 @@ def merge_ai(result, text, ai):
             continue
         if not (3 <= len(quote) <= 180 and quote in text and category in categories and category not in existing and 3 <= len(reason) <= 300):
             continue
+        if result["mode"] == "scam":
+            reason = next(r["explanation"][result["language"]] for r in CONFIG["rules"] if r["category"] == category)
         result["evidence"].append({"text": quote, "category": category, "reason": reason, "source": "ai"})
         result["score"] = min(100, result["score"] + categories[category])
         existing.add(category)
